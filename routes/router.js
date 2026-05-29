@@ -17,6 +17,7 @@ import fileUpload from 'express-fileupload';
 import swaggerUi from 'swagger-ui-express';
 import LoginController from '../app/Http/Controllers/LoginController.js';
 import AuthMiddleware from '../app/Http/Middlewares/AuthMiddleware.js';
+import LogMiddleware from '../app/Http/Middlewares/LogMiddleware.js';
 import SwaggerDoc from '../app/Http/SwaggerDoc.js';
 
 const router = Router();
@@ -69,6 +70,7 @@ router.use('/docs', swaggerUi.serve, swaggerUi.setup(SwaggerDoc()));
  * ROTAS DE API REST
  * ========================================
  */
+router.use(LogMiddleware);
 
 /** Login */
 router.post('/login', LoginController);
@@ -90,4 +92,3 @@ router.use("/courses", AuthMiddleware, courseRouter);
 router.use(Return404Controller);
 
 export default router;
-
